@@ -1,0 +1,21 @@
+{
+ "company": "Synature",
+ "accent": "#32dc76",
+ "ink": "#06231a",
+ "font_head": "'Space Grotesk'",
+ "font_body": "'IBM Plex Sans'",
+ "font_css_url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap",
+ "num_style": "color:#1a8f4c",
+ "em_style": "color:#1a8f4c",
+ "headline": "\"Animals speak. We listen.\" <em>Now visitors can too.</em>",
+ "sub": "Your homepage is about sound, but there isn't one sound on it. The rebuild opens with a player: tap a species, hear the real call, watch it turn into a spectrogram and a detection.",
+ "cta": "Open the rebuilt homepage and press play →",
+ "changes": [
+  ["A listening demo up top", "Four real recordings (capercaillie, tawny owl, robin, pipistrelle). Tap one and the spectrogram draws live from the audio."],
+  ["Shows the product in 5 seconds", "Sound → spectrogram → \"Detected: Western capercaillie\". That's SynApp in one glance, before anyone books a demo."],
+  ["Your river case study, playable", "The before/after river soundscapes are described today. Two buttons let a visitor hear them."],
+  ["Same brand, sharper story", "Your colours, Space Grotesk and IBM Plex, with the three-step story cut to one line each."]
+ ],
+ "also_fixed": ["Hero CTA pair: Plan your project + Hear a capercaillie", "Detections clearly labelled as a demo", "Mobile layout for the player", "Recordings credited (CC BY-SA)"],
+ "footnote": "Audio from Wikimedia Commons (CC BY-SA), credited on the rebuilt page. The detection cards are illustrative, not SynApp output."
+}

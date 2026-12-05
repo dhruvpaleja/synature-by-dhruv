@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Synature: hear what we hear (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07282e;--bg2:#0d1e21;--card:#102422;--line:#1d3a3c;--g:#32dc76;--mint:#8cf0b4;--cream:#f5f3ed;--muted:#9fb3b0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--cream);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 34px}
+.logo{display:flex;align-items:center;gap:10px;font:500 24px 'Space Grotesk'}
+.menu{display:flex;gap:26px;border:1px solid var(--line);border-radius:14px;padding:12px 22px;font:500 15px 'Space Grotesk'}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#06231a;font:500 15px 'Space Grotesk';padding:13px 24px;border-radius:12px;border:0;cursor:pointer}
+.btn.o{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;padding:40px 64px 70px}
+h1{font:500 clamp(48px,6vw,84px)/.98 'Space Grotesk';letter-spacing:-.02em}
+h1 span{color:var(--g)}
+.sub{color:var(--muted);font-size:18px;max-width:520px;margin:22px 0 28px}
+.console{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 40px 100px rgba(0,0,0,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;font:12px 'IBM Plex Mono';color:var(--muted);margin-bottom:12px}
+.live{display:flex;gap:8px;align-items:center;color:var(--g)}.live i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.spec{position:relative;height:250px;border-radius:14px;overflow:hidden;background:#041a1d}
+canvas{width:100%;height:100%;display:block}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--cream);left:0;box-shadow:0 0 12px rgba(245,243,237,.8);display:none}
+.det{position:absolute;right:12px;top:12px;background:rgba(7,40,46,.92);border:1px solid var(--g);border-radius:12px;padding:10px 14px;font-size:13px;opacity:0;transform:translateY(-6px);transition:.35s}
+.det.on{opacity:1;transform:none}.det b{display:block;font:500 17px 'Space Grotesk';color:var(--cream)}.det small{font:11px 'IBM Plex Mono';color:var(--mint)}
+.axis{display:flex;justify-content:space-between;font:10px 'IBM Plex Mono';color:#5d7774;padding:6px 2px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--cream);font:inherit;transition:.2s}
+.tile:hover,.tile.act{border-color:var(--g)}.tile .k{font:11px 'IBM Plex Mono';color:var(--muted)}.tile b{display:block;font:500 15px 'Space Grotesk';margin:4px 0 2px}.tile .pl{font:12px 'IBM Plex Mono';color:var(--g)}
+.hint{font:12px 'IBM Plex Mono';color:var(--muted);margin-top:12px;text-align:center}
+.band{background:var(--cream);color:#0d1e21;padding:70px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.band h3{font:500 24px 'Space Grotesk';margin:8px 0}.band p{color:#3c4a48}.band .n{font:500 13px 'IBM Plex Mono';color:#1a8f4c}
+.river{padding:80px 64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.river h2{font:500 44px/1.05 'Space Grotesk'}.river p{color:var(--muted);margin-top:14px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--cream);text-align:left;cursor:pointer;font:inherit}
+.ab button:hover{border-color:var(--g)}.ab b{display:block;font:500 20px 'Space Grotesk';margin-bottom:6px}.ab span{font:12px 'IBM Plex Mono';color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 64px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:underline}
+@media(max-width:900px){.hero,.river,.band{grid-template-columns:1fr;padding-left:22px;padding-right:22px}.menu{display:none}.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M4 29C12 27 18 18 22 4" stroke="#f5f3ed" stroke-width="1.6"/><path d="M7 30C15 27 22 19 26 7" stroke="#8cf0b4" stroke-width="1.2" opacity=".8"/><path d="M10 31C18 28 25 21 30 10" stroke="#32dc76" stroke-width="1" opacity=".6"/></svg>Synature</a>
+ <div class="menu"><span>Solutions</span><span>Use cases</span><span>Our offering</span><span>Projects</span><span>Company</span></div>
+ <a class="btn" href="https://synature.ai/">Book a demo</a>
+</nav>
+
+<header class="hero">
+ <div>
+  <h1>Animals speak.<br><span>Press play.</span></h1>
+  <p class="sub">This is what our recorders hear, and what our AI pulls out of it. Pick a species and watch the call turn into data, the way it does for 15,000+ species in SynApp.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://synature.ai/">Plan your project</a><button class="btn o" onclick="play(0)">▶ Hear a capercaillie</button></div>
+ </div>
+ <div class="console">
+  <div class="top"><span class="live"><i></i>SYNAPP · LIVE LISTENING DEMO</span><span id="clock">00:00.0</span></div>
+  <div class="spec"><canvas id="cv" width="1200" height="500"></canvas><div class="ph" id="ph"></div>
+   <div class="det" id="det"><small id="dk">DETECTED</small><b id="dn">—</b><span id="dc"></span></div></div>
+  <div class="axis"><span>0 kHz</span><span id="fmax">11 kHz</span></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="hint">Real recordings (Wikimedia Commons). Detection cards are illustrative, not SynApp output.</p>
+ </div>
+</header>
+
+<section class="band">
+ <div><span class="n">01 · RECORD</span><h3>Microphones that never sleep</h3><p>Solar-powered recorders listen day and night, or bring the audio you already have.</p></div>
+ <div><span class="n">02 · IDENTIFY</span><h3>AI hears who is calling</h3><p>Hours of sound become species, times and confidence, in minutes instead of weeks.</p></div>
+ <div><span class="n">03 · PROVE</span><h3>Evidence anyone can hear</h3><p>Regulators and funders can play the recording behind every number in your report.</p></div>
+</section>
+
+<section class="river">
+ <div><h2>A restored river comes back. Now you can hear it.</h2><p>Your Swiss river case study compares soundscapes before and after restoration. Put both clips on the page so a visitor can hear the difference in two taps.</p></div>
+ <div class="ab"><button onclick="play(3)"><b>Before</b><span>▶ sparse soundscape (placeholder clip)</span></button><button onclick="play(2)"><b>After</b><span>▶ birdsong returns (placeholder clip)</span></button></div>
+</section>
+
+<footer><span>Unsolicited redesign concept by Dhruv Paleja, not affiliated with Synature.</span><span>Audio: <a href="https://commons.wikimedia.org/wiki/File:Western_Capercaillie_(Tetrao_urogallus)_(W1CDR0001418_BD47).ogg">capercaillie</a>, <a href="https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC497317.mp3">tawny owl</a> (Alvaro Ortiz Troncoso), <a href="https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_-_European_Robin_XC441752.mp3">robin</a> (Jan Cibulka), <a href="https://commons.wikimedia.org/wiki/File:Pipistrellus_pipistrellus_social_calls.ogg">pipistrelle</a> (XN), CC BY-SA.</span></footer>
+
+<script>
+const S=[
+ {n:'Western capercaillie',l:'Tetrao urogallus',f:'audio/capercaillie.ogg',c:'Grouse · Alpine forest'},
+ {n:'Tawny owl',l:'Strix aluco',f:'audio/owl.mp3',c:'Owl · Night'},
+ {n:'European robin',l:'Erithacus rubecula',f:'audio/robin.mp3',c:'Songbird · Dawn'},
+ {n:'Common pipistrelle',l:'Pipistrellus pipistrellus',f:'audio/bat.ogg',c:'Bat · social calls'}];
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),ph=document.getElementById('ph'),det=document.getElementById('det');
+const tiles=document.getElementById('tiles');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="k">${s.c}</span><b>${s.n}</b><span class="pl">▶ play</span>`;b.onclick=()=>play(i);tiles.appendChild(b)});
+let ac,cur,buf=[],raf,t0,dur;
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<len/2;j++){const ur=re[i+j],ui=im[i+j],vr=re[i+j+len/2]*cr-im[i+j+len/2]*ci,vi=re[i+j+len/2]*ci+im[i+j+len/2]*cr;re[i+j]=ur+vr;im[i+j]=ui+vi;re[i+j+len/2]=ur-vr;im[i+j+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+function col(v){v=Math.max(0,Math.min(1,v));const r=Math.round(4+v*v*240),g=Math.round(26+v*210),b=Math.round(29+v*90);return `rgb(${r},${g},${b})`}
+function draw(ab){const d=ab.getChannelData(0),sr=ab.sampleRate,N=1024,maxSec=Math.min(ab.duration,12),cols=600,W=cv.width,H=cv.height;
+ const hop=Math.floor(maxSec*sr/cols);const fmaxBin=Math.floor(11000/(sr/N));document.getElementById('fmax').textContent='11 kHz';
+ x.fillStyle='#041a1d';x.fillRect(0,0,W,H);const re=new Float32Array(N),im=new Float32Array(N);let mags=[],mx=1e-9;
+ for(let c=0;c<cols;c++){const o=c*hop;for(let i=0;i<N;i++){const w=.5-.5*Math.cos(2*Math.PI*i/N);re[i]=(d[o+i]||0)*w;im[i]=0}fft(re,im);const m=new Float32Array(fmaxBin);for(let k=0;k<fmaxBin;k++){m[k]=Math.log10(1+Math.hypot(re[k],im[k])*50);if(m[k]>mx)mx=m[k]}mags.push(m)}
+ const cw=W/cols,bh=H/fmaxBin;for(let c=0;c<cols;c++)for(let k=0;k<fmaxBin;k++){x.fillStyle=col(mags[c][k]/mx);x.fillRect(c*cw,H-(k+1)*bh,cw+1,bh+1)}
+ return maxSec}
+const dec=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
+async function load(i){if(buf[i])return buf[i];const r=await fetch(S[i].f);buf[i]=await dec.decodeAudioData(await r.arrayBuffer());return buf[i]}
+async function play(i){[...tiles.children].forEach((t,j)=>t.classList.toggle('act',j===i));if(cur){try{cur.stop()}catch(e){}}cancelAnimationFrame(raf);det.classList.remove('on');
+ if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();const ab=await load(i);dur=draw(ab);if(ac.state==='suspended')await ac.resume();cur=ac.createBufferSource();cur.buffer=ab;cur.connect(ac.destination);cur.start(0,0,dur);t0=ac.currentTime;ph.style.display='block';
+ document.getElementById('dn').textContent=S[i].n;document.getElementById('dc').innerHTML=`<i style="font-style:italic;color:#9fb3b0">${S[i].l}</i>`;
+ const tick=()=>{const t=ac.currentTime-t0;ph.style.left=(Math.min(t/dur,1)*100)+'%';document.getElementById('clock').textContent=new Date(t*1000).toISOString().substr(14,7);if(t>Math.min(1.2,dur*.25))det.classList.add('on');if(t<dur)raf=requestAnimationFrame(tick);else ph.style.display='none'};tick()}
+// pre-draw first clip so the console is never empty
+(async()=>{try{const ab=await load(2);draw(ab);det.classList.add('on');document.getElementById('dn').textContent=S[2].n;document.getElementById('dc').innerHTML='<i style="font-style:italic;color:#9fb3b0">'+S[2].l+'</i>';tiles.children[2].classList.add('act')}catch(e){}})();
+</script>
+</body></html>
